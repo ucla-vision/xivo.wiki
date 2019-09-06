@@ -1,1 +1,1 @@
-Welcome to the xivo wiki!
+See [this page](https://github.com/ucla-vision/xivo/wiki.md).
