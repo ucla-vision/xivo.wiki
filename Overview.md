@@ -1,1 +1,0 @@
-See [this page](https://github.com/ucla-vision/xivo/blob/devel/wiki.md).
