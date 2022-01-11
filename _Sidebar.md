@@ -1,11 +1,11 @@
-#### Background
+### Background
 - [[Overview]]
 - [[History]]
 - [[Notation]]
 - [[Filter Equations]]
 - [[Map]]
 
-#### User Guide
+### User Guide
 - [[Build Instructions]]
 - [[Configuration File]]
 - [[Command Line Tool]]
