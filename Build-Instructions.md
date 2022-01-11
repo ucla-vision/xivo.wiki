@@ -39,6 +39,7 @@ $ cmake .. \
     -D OPENCV_ENABLE_NONFREE=ON \
     -D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib/modules \
     -D CMAKE_EXE_LINKER_FLAGS=-lcblas
+    -D CMAKE_SHARED_LINKER_FLAGS=-lcblas
 ```
 
 **Mac OS:**
