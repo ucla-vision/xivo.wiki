@@ -1,6 +1,6 @@
 Our lab's development environment is Ubuntu 20.04 and gcc9. We also support whatever environments the developers feel like supporting (currently Arch Linux and Mac OS). Instructions for Ubuntu 20.04 should also work for Ubuntu 18.04 as well.
 
-### Step 1: Install OpenCV + OpenCV_Contrib
+## Step 1: Install OpenCV + OpenCV_Contrib
 
 1. Download and checkout the 3.4 branch, then `cd` to the main OpenCV repository:
 ```
@@ -47,7 +47,7 @@ $ cmake .. \
 ```
 
 
-### Step 2: Build Xivo
+## Step 2: Build Xivo
 
 **Ubuntu:**
 ```
