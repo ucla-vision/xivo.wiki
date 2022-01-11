@@ -3,7 +3,9 @@
 - [[History]]
 - [[Notation]]
 - [[Filter Equations]]
+- [[Filter Jacobians]]
 - [[Map]]
+- [[Miscellaneous]]
 
 ### User Guide
 - [[Build Instructions]]
