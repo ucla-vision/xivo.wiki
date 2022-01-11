@@ -1,3 +1,5 @@
+The command line tool `vio` runs the algorithm offline in batch mode.
+
 ## Data Format
 Each dataset contains two folders: One for the image sequence (named as `cam0`) and the other for the inertial measurements (named as `imu0`).
 
