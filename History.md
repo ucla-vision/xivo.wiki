@@ -4,11 +4,12 @@ Corvis is based on the analysis of Jones-Vedaldi-Soatto \[[jones07][jonesVS_07]\
 
 XIVO builds on Corvis, has features in the state and can incorporate out-of-state constraints and loop-closure, represents features in co-visibile groups, as in Favaro *et al.* \[[iccv01][favaro_iccv01]\], and includes auto-calibration as in Jones *et al.* \[[jones07][jonesVS_07]\]. XIVO was also part of the first visual-inertial-semantic mapping system first presented by Dong *et al.* \[[cvpr17][dong_cvpr17]\] in 2016. Background material on SFM can be found in [textbooks][MASKS].
 
-[soatto_eccv94]: https://link.springer.com/chapter/10.1007/BFb0028335
-[hailin_cvpr00]: http://vision.ucla.edu/papers/jinFS00.pdf
-[favaro_iccv01]: http://vision.ucla.edu/papers/favaroJS01DEMO.pdf
-[davison_iccv03]: https://www.robots.ox.ac.uk/ActiveVision/Publications/davison_iccv2003/davison_iccv2003.pdf
-[nister_cvpr04]: https://ieeexplore.ieee.org/abstract/document/1315094
-[jonesVS_07]: http://vision.ucla.edu/papers/jonesVS07.pdf
-[msckf]: https://intra.ece.ucr.edu/~mourikis/tech_reports/TR_MSCKF.pdf
-[MASKS]: https://www.eecis.udel.edu/~cer/arv/readings/old_mkss.pdf
+**Citations**
+- [soatto_eccv94](https://link.springer.com/chapter/10.1007/BFb0028335)
+- [hailin_cvpr00](http://vision.ucla.edu/papers/jinFS00.pdf)
+- [favaro_iccv01](http://vision.ucla.edu/papers/favaroJS01DEMO.pdf)
+- [davison_iccv03](https://www.robots.ox.ac.uk/ActiveVision/Publications/davison_iccv2003/davison_iccv2003.pdf)
+- [nister_cvpr04](https://ieeexplore.ieee.org/abstract/document/1315094)
+- [jonesVS_07](http://vision.ucla.edu/papers/jonesVS07.pdf)
+- [msckf](https://intra.ece.ucr.edu/~mourikis/tech_reports/TR_MSCKF.pdf)
+- [MASKS](https://www.eecis.udel.edu/~cer/arv/readings/old_mkss.pdf)
