@@ -1,6 +1,6 @@
 ### Background
 - [Overview](Home)
-- [[History]]
+- [[Background and History]]
 - [[Notation]]
 - [[Filter Equations]]
 - [[Filter Jacobians]]
