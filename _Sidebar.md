@@ -6,6 +6,7 @@
 - [[Filter Jacobians]]
 - [[Map]]
 - [[Miscellaneous]]
+- [[Performance Evaluation]]
 
 ### User Guide
 - [[Build Instructions]]
