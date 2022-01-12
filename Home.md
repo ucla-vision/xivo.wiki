@@ -34,6 +34,8 @@ A feature will "die" if the feature tracker loses track (presumably because it g
 Please see [our equations document](https://github.com/ucla-vision/xivo/blob/devel/doc/doc.tex) for a detailed description.
 
 ### Feature Detection and Tracking
+Upon receiving the first image, XIVO's feature detector detects at least `tracker_cfg.num_features_min` and up to `tracker_cfg.num_features_max` features. In subsequent frames, the Tracker uses [Lucas-Kanade Optical Flow](https://nanonets.com/blog/optical-flow/) to search for features already existing in the last frame. Features that go out of view are marked as `TrackStatus::DROPPED`. New features are then detected to replace any dropped features.
+
 
 ### Depth Estimation for Feature Initialization
 Please see [our equations document](https://github.com/ucla-vision/xivo/blob/devel/doc/doc.tex) for a detailed description.
