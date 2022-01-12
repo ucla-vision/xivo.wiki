@@ -1,10 +1,6 @@
 ### Background
 - [Overview](Home)
 - [[Background and History]]
-- [[Notation]]
-- [[Filter Equations]]
-- [[Filter Jacobians]]
-- [[Map]]
 - [[Miscellaneous]]
 - [[Performance Evaluation]]
 
