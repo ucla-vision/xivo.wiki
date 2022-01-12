@@ -9,4 +9,4 @@
 - [[Command Line Tool]]
 - [[Datasets]]
 - [[Python API]]
-- [[ROS Node]]
+- [ROS Node](https://github.com/ucla-vision/xivo_ros)
