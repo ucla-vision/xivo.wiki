@@ -11,7 +11,7 @@ IMU measurements are implemented as model inputs. `EKF State Prediction` occurs 
 ## Algorithm List
 
 ### Filtering and Subfiltering
-Please see [[Filter Equations]] for a detailed description.
+Please see [this document](https://github.com/ucla-vision/xivo/blob/devel/doc/doc.tex) for a detailed description.
 
 ### Feature Detection
 
