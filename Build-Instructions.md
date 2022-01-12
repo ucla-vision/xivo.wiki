@@ -18,7 +18,7 @@ $ cd ../opencv
 
 The default value of `OPENCV_INSTALL_LOCATION` is `/usr/local`. This is not desirable 
 
-**Ubuntu 20.04:**
+**Ubuntu:**
 ```
 $ cmake .. \
     -D CMAKE_BUILD_TYPE=RELEASE \
@@ -47,8 +47,20 @@ $ cmake .. \
 [fill this in later]
 ```
 
+## Step 2: Edit Compiler Flags
 
-## Step 2: Build Xivo
+In `CMakeLists.txt`:
+- Set `CMAKE_BUILD_TYPE` to "Debug", "RelWithDebInfo", or "Release". (Default="Release")
+- Comment-out `add_definitions(-DGOOGLE_STRIP_LOG=1)` to enable logging
+
+In `src/CMakeLists.txt`, comment or uncomment the following lines. (comment=false, uncomment=true)
+- `add_definitions(-DUSE_INVDEPTH)`
+- `add_definitions(-DUSE_ONLINE_IMU_CALIB)`
+- `add_definitions(-DUSE_ONLINE_TEMPORAL_CALIB)`
+- `add_definitions(-DUSE_ONLINE_CAMERA_CALIB)`
+
+
+## Step 3: Build Xivo
 
 **Ubuntu:**
 ```
