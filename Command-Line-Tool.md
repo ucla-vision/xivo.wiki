@@ -10,7 +10,7 @@ The `imu0` folder contains a single `data.csv` text file which contains 7 comma-
 
 ## Command Line
 
-(This examples uses the dataset provided [here](https://github.com/ucla-vision/xivo/wiki/Miscellaneous#datasets).)
+(This examples uses the dataset provided [[here|Datasets]].)
 
 From the project root directory, run the estimator with configuration specified by the option `-cfg cfg/vio.json` on the `data9_workbench` sequence (option `-seq data9_workbench`) which resides in directory `$DATAROOT` (option `-root $DATAROOT`) as the following:
 
