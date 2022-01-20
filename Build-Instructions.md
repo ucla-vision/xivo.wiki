@@ -59,6 +59,10 @@ In `src/CMakeLists.txt`, comment or uncomment the following lines. (comment=fals
 - `add_definitions(-DUSE_ONLINE_TEMPORAL_CALIB)`
 - `add_definitions(-DUSE_ONLINE_CAMERA_CALIB)`
 
+In `src/CMakeLists.txt`, set values on the following lines. Leave lines commented to use the default values in `src/core.h`:
+- `add_definitions(-DEKF_MAX_FEATURES=30)`  -- maximum number of features tracked in the EKF
+- `add_definitions(-DEKF_MAX_GROUPS=15)` -- maximum number of groups tracked in the EKF
+- `add_definitions(-DENFORCE_SO3_FREQ=50)` -- frequency (in number of vision measurements) at which to project rotation matrices to SO(3) to prevent accumulation of numerical error
 
 ## Step 3: Build Xivo
 
