@@ -35,7 +35,7 @@ The state of a tracked feature, from birth to death, is shown below.
 
 Tracked features are *2D* points located in multiple images. However, the EKF needs to maintain an estimate of the feature's *3D* location. Therefore, we wait until the feature has been successfully tracked by the subfilter for `subfilter.ready_steps` frames (a parameter in a [[Configuration File]]) in an initialization phase before incorporating it into the EKF. During this phase, a subfilter and triangulation is used to estimate the feature's depth. This depth estimate is then used as the initial value of the feature's position in the filter.
 
-A feature will "die" if the feature tracker loses track (presumably because it goes out of view) and if it is marked an outlier. Features in `Limbo` will be used to search for loop closures and solve bundle adjustment. If using MSCKF measurement updates (optional), features in transition to `Limbo` or `Dead v0` provide one-time measurement updates.
+A feature will "die" if the feature tracker loses track (presumably because it goes out of view) and if it is marked an outlier. Features in `Limbo` will be used to search for loop closures and solve bundle adjustment. If using MSCKF measurement updates (optional), features in transition to `Limbo` provide one-time measurement updates.
 
 
 
@@ -57,11 +57,16 @@ XIVO uses [Mahalanobis Gating](https://en.wikipedia.org/wiki/Mahalanobis_distanc
 In Mahalanobis Gating, features with a Mahalanobis Distance greater than `MH_thresh` (a configuration parameter) are rejected. In the event that the number of tracked features is very small (less than the configuration parameter `min_inliers`), `MH_thresh` can be iteratively multiplied by a factor of `MH_adjust_factor` (a configuration parameter `>= 1.0`) until the number of tracked features is equal to `min_inliers`.
 
 
-### Loop Closure and Bundle Adjustment
-(Coming soon.)
+### Loop Closure
+- While features are tracked, we extract [BRIEF descriptors](https://docs.opencv.org/3.4.17/dc/d7d/tutorial_py_brief.html).
+- When features are dropped from the main filter, their references are moved to a persistent map object and descriptors added to a [DBoW2](https://github.com/dorian3d/DBoW2) bag of words database.
+- At each timestep, we attempt to match the latest descriptor extracted for each instate feature with any descriptor in the persistent map. Two descriptors ``match" if their Hamming distance is below a specified threshold.
+- PnP RANSAC is then used to reject incorrect feature matches.
+- Finally, an additional out-of-state measurement update is applied in the EKF for the matched features. Please see our equations document for more details.
+
 
 # Implementation
 
-Xivo is implemented in C++ in an object-oriented paradigm. A list of objects is shown below. Major components, shown in blue boxes, are [singletons](https://www.oreilly.com/library/view/c-cookbook/0596007612/ch08s10.html). The map is a collection of `Feature` and `Group` (past poses at times RGB images were taken) objects created by the `MemoryManager` and accessible through the `Graph`. `Feature` and `Group` objects are not contained within any of the singletons, but are designed to be accessed through the `Graph` object.
+Xivo is implemented in C++ in an object-oriented paradigm. A list of objects is shown below. Major components, shown in blue boxes, are [singletons](https://www.oreilly.com/library/view/c-cookbook/0596007612/ch08s10.html). The map is a collection of `Feature` and `Group` (past poses at times RGB images were taken) objects created by the `MemoryManager` and accessible through the `Graph` and `Mapper`. `Feature` and `Group` objects are not contained within any of the singletons, but are designed to be accessed through the `Graph` and `Mapper` objects. `Graph` contains references to features and groups whose state is currently part of the EKF and the `Mapper` contains references to features and groups in `Limbo`.
 
 ![C++ Objects](https://raw.githubusercontent.com/ucla-vision/xivo/devel/misc/XIVO_Objects.png)
