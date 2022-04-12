@@ -58,6 +58,7 @@ In `src/CMakeLists.txt`, comment or uncomment the following lines. (comment=fals
 - `add_definitions(-DUSE_ONLINE_IMU_CALIB)`
 - `add_definitions(-DUSE_ONLINE_TEMPORAL_CALIB)`
 - `add_definitions(-DUSE_ONLINE_CAMERA_CALIB)`
+- `add_definitions(-DUSE_MAPPER)`
 
 In `src/CMakeLists.txt`, set values on the following lines. Leave lines commented to use the default values in `src/core.h`:
 - `add_definitions(-DEKF_MAX_FEATURES=30)`  -- maximum number of features tracked in the EKF
