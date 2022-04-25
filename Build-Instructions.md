@@ -51,7 +51,7 @@ $ cmake .. \
 
 In `CMakeLists.txt`:
 - Set `CMAKE_BUILD_TYPE` to "Debug", "RelWithDebInfo", or "Release". (Default="Release")
-- Comment-out `add_definitions(-DGOOGLE_STRIP_LOG=1)` to enable logging
+- (Optional) Comment-out `add_definitions(-DGOOGLE_STRIP_LOG=1)` to enable logging
 
 In `src/CMakeLists.txt`, comment or uncomment the following lines. (comment=false, uncomment=true)
 - `add_definitions(-DUSE_INVDEPTH)`
