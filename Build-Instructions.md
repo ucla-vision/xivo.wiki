@@ -80,3 +80,10 @@ $ git clone https://github.com/ucla-vision/xivo.git
 $ cd xivo
 $ ./build_arch.sh
 ```
+
+**Mac OS:**
+```
+$ git clone https://github.com/ucla-vision/xivo.git
+$ cd xivo
+$ ./build_mac.sh
+```
