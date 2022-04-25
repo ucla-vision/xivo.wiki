@@ -16,13 +16,13 @@ $ cd ../opencv
 
 2. Configure OpenCV using Cmake. (This differs by platform.)
 
-The default value of `OPENCV_INSTALL_LOCATION` is `/usr/local`. This is not desirable 
+The default value of `$OPENCV_INSTALL_LOCATION` is `/usr/local`. This is not desirable 
 
 **Ubuntu:**
 ```
 $ cmake .. \
     -D CMAKE_BUILD_TYPE=RELEASE \
-    -D CMAKE_INSTALL_PREFIX=OPENCV_INSTALL_LOCATION \
+    -D CMAKE_INSTALL_PREFIX=$OPENCV_INSTALL_LOCATION \
     -D ENABLE_FAST_MATH=1 \
     -D CUDA_FAST_MATH=1 \
     -D OPENCV_ENABLE_NONFREE=ON \
@@ -47,7 +47,7 @@ $ cmake .. \
 [fill this in later]
 ```
 
-## Step 2: Edit Compiler Flags
+## Step 2: Choose Compile-Time Options in XIVO
 
 In `CMakeLists.txt`:
 - Set `CMAKE_BUILD_TYPE` to "Debug", "RelWithDebInfo", or "Release". (Default="Release")
