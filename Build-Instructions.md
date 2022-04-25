@@ -1,4 +1,4 @@
-Our lab's development environment is Ubuntu 20.04 and gcc9. We also support whatever environments the developers feel like supporting (currently Arch Linux and Mac OS). Instructions for Ubuntu 20.04 should also work for Ubuntu 18.04 as well.
+Our lab's development environment is Ubuntu 20.04 and gcc9. We also support whatever environments the developers feel like supporting (currently Arch Linux and Mac OS).
 
 ## Step 1: Install OpenCV + OpenCV_Contrib
 
