@@ -1,5 +1,19 @@
 Our lab's development environment is Ubuntu 20.04 and gcc9. We also support whatever environments the developers feel like supporting (currently Arch Linux and Mac OS).
 
+## Step 0: Install dependencies
+
+(list may be incomplete)
+
+**Ubuntu:**
+```
+sudo apt-get install cmake libpython-dev libsuitesparse-dev
+```
+
+**Arch Linux:**
+```
+sudo pacman -S cmake blas cblas
+```
+
 ## Step 1: Install OpenCV + OpenCV_Contrib
 
 1. Download and checkout the 3.4 branch, then `cd` to the main OpenCV repository:
