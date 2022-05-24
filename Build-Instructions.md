@@ -44,6 +44,13 @@ $ cmake .. \
 ```
 
 **Arch Linux:**
+
+First, add the following line to line 33 of `src/modules/core/CMakeLists.txt`
+```
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-error=address")
+```
+
+Then, run:
 ```
 $ cmake .. \
     -D CMAKE_BUILD_TYPE=RELEASE \
