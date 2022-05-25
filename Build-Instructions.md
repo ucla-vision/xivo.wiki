@@ -16,7 +16,7 @@ sudo apt-get install cmake libpython-dev libsuitesparse-dev libgflags-dev libglo
 sudo pacman -S cmake blas cblas glew
 ```
 
-Next (for Arch Linux only), compile gflags and glog. We will need to link OpenCV against it.
+Next (for Arch Linux only), compile gflags and glog. We will need to link OpenCV against it instead of using a separate system-wide installation of gflags and glog.
 ```
 cd $XIVO_ROOT
 ./build_arch0.sh
