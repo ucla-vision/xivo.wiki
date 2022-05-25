@@ -1,18 +1,27 @@
 Our lab's development environment is Ubuntu 20.04 and gcc9. We also support whatever environments the developers feel like supporting (currently Arch Linux and Mac OS).
 
+In the below instructions `XIVO_ROOT` is the location that XIVO is cloned to.
+
 ## Step 0: Install dependencies
 
 (list may be incomplete)
 
 **Ubuntu:**
 ```
-sudo apt-get install cmake libpython-dev libsuitesparse-dev
+sudo apt-get install cmake libpython-dev libsuitesparse-dev libgflags-dev libglog-dev
 ```
 
 **Arch Linux:**
 ```
-sudo pacman -S cmake blas cblas
+sudo pacman -S cmake blas cblas glew
 ```
+
+Next (for Arch Linux only), compile gflags and glog. We will need to link OpenCV against it.
+```
+cd $XIVO_ROOT
+./build_arch0.sh
+```
+
 
 ## Step 1: Install OpenCV + OpenCV_Contrib
 
@@ -30,7 +39,7 @@ $ cd ../opencv
 
 2. Configure OpenCV using Cmake. (This differs by platform.)
 
-The default value of `$OPENCV_INSTALL_LOCATION` is `/usr/local`. This is not desirable 
+The default value of `$OPENCV_INSTALL_LOCATION` is `/usr/local`. This is not desirable since it may interfere with other programs; we recommend installing OpenCV for XIVO in a separate location.
 
 **Ubuntu:**
 ```
@@ -45,22 +54,35 @@ $ cmake .. \
 
 **Arch Linux:**
 
-First, add the following line to line 33 of `src/modules/core/CMakeLists.txt`
+First, add the following line at line 33 of `/path/to/opencv/src/modules/core/CMakeLists.txt`
 ```
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-error=address")
+```
+
+Next, added the following lines _right after line 5_ of `/path/to/opencv_contrib/src/modules/sfm/CMakeLists.txt`. (Either export `XIVO_ROOT` as an environment variable or replace `XIVO_ROOT` with the absolute path in the lines below.
+```
+set(Glog_DIR "${XIVO_ROOT}/thirdparty/glog/lib/cmake/glog")
+set(Gflags_DIR "${XIVO_ROOT}/thirdparty/gflags/lib/cmake/gflags")
 ```
 
 Then, run:
 ```
 $ cmake .. \
     -D CMAKE_BUILD_TYPE=RELEASE \
-    -D CMAKE_INSTALL_PREFIX=$OPENCV_INSTALL_LOCATION \
+    -D CMAKE_INSTALL_PREFIX=/home/stephanie/DevelopmentEnvironments/xivo \
     -D ENABLE_FAST_MATH=1 \
     -D CUDA_FAST_MATH=1 \
     -D OPENCV_ENABLE_NONFREE=ON \
     -D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib/modules \
     -D CMAKE_EXE_LINKER_FLAGS=-lcblas \
-    -D CMAKE_SHARED_LINKER_FLAGS=-lcblas
+    -D CMAKE_SHARED_LINKER_FLAGS=-lcblas \
+    -D WITH_FFMPEG=OFF \
+    -D BUILD_EXAMPLES=OFF \
+    -D BUILD_TESTS=OFF \
+    -D BUILD_PERF_TESTS=OFF \
+    -D CMAKE_DISABLE_FIND_PACKAGE_Ceres=ON \
+    -D Glog_DIR=/path/to/xivo/thirdparty/glog/lib/cmake/glog \
+    -D Gflags_DIR=/path/to/xivo/thirdparty/gflags/lib/cmake/gflags
 ```
 
 **Mac OS:**
