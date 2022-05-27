@@ -8,7 +8,7 @@ In the below instructions `XIVO_ROOT` is the location that XIVO is cloned to.
 
 **Ubuntu:**
 ```
-sudo apt-get install cmake libpython-dev libsuitesparse-dev libgflags-dev libglog-dev
+sudo apt-get install cmake libpython-dev libsuitesparse-dev libgflags-dev libglog-dev libgl1-mesa-dev libglew-dev
 ```
 
 **Arch Linux:**
@@ -35,6 +35,9 @@ $ git clone https://github.com/opencv/opencv_contrib.git
 $ cd opencv_contrib
 $ git checkout 3.4
 $ cd ../opencv
+$ mkdir build && cd build
+$ make -j $CPU_COUNT
+$ make install
 ```
 
 2. Configure OpenCV using Cmake. (This differs by platform.)
