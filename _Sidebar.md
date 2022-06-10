@@ -5,6 +5,7 @@
 
 ### User Guide
 - [[Build Instructions]]
+- [[Camera-IMU-Calibration]]
 - [[Configuration File]]
 - [[Command Line Tool]]
 - [[Datasets]]
