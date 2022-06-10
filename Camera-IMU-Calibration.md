@@ -20,8 +20,12 @@ The time duration `tau` will be used in IMU intrinsic calibration.
 ```
 python scripts/calibration/allan_plot.py --bag [/path/to/bag] --topic /camera/imu
 ```
-produces the following Allan plots:
+produces the following Allen plots:
 
+![Accelerometer Allen Variance vs. Tau](https://raw.githubusercontent.com/ucla-vision/xivo/devel/misc/rs_d435i_allen_accel.png)
+![Gyroscope Allen Variance vs. Tau](https://raw.githubusercontent.com/ucla-vision/xivo/devel/misc/rs_d435i_allen_gyro.png)
+
+An appropriate value for `Tau` in both plots is 50 seconds.
 
 ### 2. IMU Intrinsics Calibration
 
