@@ -1,11 +1,11 @@
-**The below instructions (and any in linked pages) need to be followed carefully!** An accurate camera-IMU calibration is very important for performance of monocular VIO. This page outlines our process for using XIVO with a brand-new sensor. All provided helper scripts assume that data is collected into a rosbag.
+# The below instructions (and any in linked pages) need to be followed carefully!
+
+An accurate camera-IMU calibration is very important for performance of monocular VIO. This page outlines our process for using XIVO with a brand-new sensor. All provided helper scripts assume that data is collected into a rosbag.
 
 External tools we use are:
 1. [imu_tk](https://bitbucket.org/alberto_pretto/imu_tk/src/master/) (distributed with XIVO in `thirdparty`)
 2. [Kalibr](https://github.com/ethz-asl/kalibr)
 3. [Allan Variance ROS](https://github.com/ori-drs/allan_variance_ros)
-
-For convenience, we create a catkin workspace containing both Kalibr and Allan Variance ROS.
 
 
 ## Instructions for Calibration
@@ -43,7 +43,14 @@ XIVO uses the scale-misalignment model given in [Tedaldi *et al.*][tedaldi_icra1
 
 ### 4. Camera Intrinsics Calibration
 
+Use Kalibr's [camera calibration tool](https://github.com/ethz-asl/kalibr/wiki/multiple-camera-calibration).
+
 ### 5. Camera-IMU Extrinsics Calibration
+
+1. Correct the IMU values.
+2. Create a 
+
+
 
 
 ## General Tips
