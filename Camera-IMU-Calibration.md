@@ -85,3 +85,6 @@ In general,
 
 
 ### What is "sufficiently exciting"?
+For camera-IMU calibration, sufficiently exciting means that you cover a half-sphere around the calibration target with plenty of rolling, pitching, and yawing.
+- [This example is sufficiently exciting](https://github.com/ucla-vision/xivo/blob/devel/misc/2022-05-26-calib4.gif).
+- [This example is not sufficiently exciting](https://github.com/ucla-vision/xivo/blob/devel/misc/2022-05-27-calib9.gif).
