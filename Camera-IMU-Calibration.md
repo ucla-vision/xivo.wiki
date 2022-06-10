@@ -77,5 +77,11 @@ Use Kalibr's [camera calibration tool](https://github.com/ethz-asl/kalibr/wiki/m
 ## General Tips
 
 ### How do you know your calibration is good?
+The quality of a calibration depends as much on the quality of the input data as it does on the quality of the calibration tools used, if not more. Furthermore, Kalibr's Camera-IMU Extrinsic calibration tool notes that noise values computed from Allan Variances are optimistic and will need to be inflated by 10x or more when using low-cost IMUs. So when do you know you've got the right hyperparameters?
+
+In general,
+- Factory numbers (if you can find them) are not the best, but also not terrible. Your calibration numbers should be somewhat near the factory number.
+- For each step, if you can get similar output values multiple times (with different data sequences), then all values are approximately correct.
+
 
 ### What is "sufficiently exciting"?
