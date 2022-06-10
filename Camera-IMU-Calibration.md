@@ -53,19 +53,20 @@ rosrun kalibr kalibr_bagcreater --folder /path/to/seq_name --output-bag correcte
 ```
 The topic names in this corrected rosbag will be `/cam0/image_raw` and `/imu`.
 
-2. Use Allan Variance ROS to compute noise and drift parameters. (In the input `.yaml` file, put the approximate IMU sample rate (in Hz) for both the `measure_rate` and `imu_rate` fields.)
+5. Use Allan Variance ROS to compute noise and drift parameters. (In the input `.yaml` file, put the approximate IMU sample rate (in Hz) for both the `measure_rate` and `imu_rate` fields.)
 
+6. Create an input IMU `.yaml` file for Kalibr as described [here](https://github.com/ethz-asl/kalibr/wiki/yaml-formats). Note the warning on the bottom of [this page](https://github.com/ethz-asl/kalibr/wiki/IMU-Noise-Model#kalibr-imu-noise-parameters-in-practice) that noise parameters will have to be inflated.
 
 
 ### 4. Camera Intrinsics Calibration
 
 Use Kalibr's [camera calibration tool](https://github.com/ethz-asl/kalibr/wiki/multiple-camera-calibration).
 
-### 5. Camera-IMU Extrinsics Calibration
+### 5. Camera-IMU Extrinsics and Time-Delay Calibration
 
-1. Correct the IMU values.
-2. Create a 
-
+1. Collect a sufficiently exciting 6-DOF motion sequence in front of a calibration target (an aprilgrid or checkboard).
+2. Correct the IMU values in the collected rosbag using intrinsics from imu_tk and reassemble. This is the same as steps 2-4 in part 3.
+3. Calibrate using [Kalibr's Camera-IMU Calibration Tool](https://github.com/ethz-asl/kalibr/wiki/camera-imu-calibration). Since we have already corrected the IMU measurements using the output from imu_tk, the correct imu intrinsic model (`--imu-models`) is `calibrated`.
 
 
 
