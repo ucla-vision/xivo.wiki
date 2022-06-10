@@ -30,6 +30,8 @@ XIVO uses the scale-misalignment model given in [Tedaldi *et al.*][tedaldi_icra1
 - Although only a minimum of 9 short (3-4 second) intervals, each at a different orientation, are required, we recommend collecting 40-50 intervals. This provides more data to imu_tk in case it is not able to perfectly extract 9 perfect intervals.
 - Edit imu_tk's sample application `thirdparty/imu_tk/apps/test_imu_calib.cpp` with your values of `tau`, local gravity magnitude, and initial guesses for bias and scale. The sample file `test_imu_calib.cpp` illustrates a case where raw IMU measurements are not given in typical SI units (e.g. meters, radians). We also provide a sample file `thirdparty/imu_tk/apps/phab_calib.cpp` that is appropriate for a sensor that outputs measurements in typical SI units.
 - The script `scripts/calibration/extract_rosbag_for_imutk.py` extracts accelerometer and gyroscope data from a rosbag into the format that imu_tk expects.
+- imu_tk will output two files containing parameters, `accel.calib` and `gyro.calib` which will be used in later steps.
+- In XIVO's [`.cfg` file](https://github.com/ucla-vision/xivo/wiki/Configuration-File), put the calibration parameters into the `imu` section. Set parameter `imu_tk_convention` to `true`.
 
 [tedaldi_icra14]: https://ieeexplore.ieee.org/abstract/document/6907297
 
@@ -37,6 +39,20 @@ XIVO uses the scale-misalignment model given in [Tedaldi *et al.*][tedaldi_icra1
 ### 3. IMU Noise and Drift Characterization
 
 1. Collect ~4 hours of IMU data with no motion.
+2. Extract the rosbag into a folder named `seq_name`
+```
+python scripts/calibration/bag_to_frames.py --bag [/path/to/bagfile] --cam_topic [topic name] --imu_topic [topic name] --sequence_name [seq_name]
+``` 
+3. Correct the IMU measurements of the contents in the folder:
+```
+python scripts/correct_imu.py --input [/path/to/seq_name/imu0/data.csv] --output [/path/to/seq_name/imu.csv] --gyro_calib [/path/to/gyro.calib] --accel_calib [/path/to/accel.calib]
+```
+4. Reassemble the corrected IMU measurements and (untouched) RGB images into a correct rosbag. 
+```
+rosrun kalibr kalibr_bagcreater --folder /path/to/seq_name --output-bag corrected_bagfile.bag
+```
+The topic names in this corrected rosbag will be `/cam0/image_raw` and `/imu`.
+
 2. Use Allan Variance ROS to compute noise and drift parameters. (In the input `.yaml` file, put the approximate IMU sample rate (in Hz) for both the `measure_rate` and `imu_rate` fields.)
 
 
