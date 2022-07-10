@@ -25,7 +25,7 @@ cd $XIVO_ROOT
 
 ## Step 1: Install OpenCV + OpenCV_Contrib
 
-1. Download and checkout the 3.4 branch, then `cd` to the main OpenCV repository:
+1. **Download and checkout the 3.4 branch, then `cd` to the main OpenCV repository:**
 ```
 $ git clone https://github.com/opencv/opencv.git
 $ cd opencv
@@ -36,15 +36,13 @@ $ cd opencv_contrib
 $ git checkout 3.4
 $ cd ../opencv
 $ mkdir build && cd build
-$ make -j $CPU_COUNT
-$ make install
 ```
 
-2. Configure OpenCV using Cmake. (This differs by platform.)
+2. **Configure OpenCV using Cmake. (This differs by platform.)**
 
 The default value of `$OPENCV_INSTALL_LOCATION` is `/usr/local`. This is not desirable since it may interfere with other programs; we recommend installing OpenCV for XIVO in a separate location.
 
-**Ubuntu:**
+Ubuntu:
 ```
 $ cmake .. \
     -D CMAKE_BUILD_TYPE=RELEASE \
@@ -55,7 +53,7 @@ $ cmake .. \
     -D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib/modules \
 ```
 
-**Arch Linux:**
+Arch Linux:
 
 First, add the following line at line 33 of `/path/to/opencv/src/modules/core/CMakeLists.txt`
 ```
@@ -88,10 +86,17 @@ $ cmake .. \
     -D Gflags_DIR=/path/to/xivo/thirdparty/gflags/lib/cmake/gflags
 ```
 
-**Mac OS:**
+Mac OS:
 ```
 [fill this in later]
 ```
+
+3. **Compile and Install OpenCV**
+```
+make -j $CPU_COUNT
+make install
+```
+
 
 ## Step 2: Choose Compile-Time Options in XIVO
 
