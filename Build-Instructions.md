@@ -8,7 +8,7 @@ In the below instructions `XIVO_ROOT` is the location that XIVO is cloned to.
 
 **Ubuntu:**
 ```
-sudo apt-get install cmake libpython-dev libsuitesparse-dev libgflags-dev libglog-dev libgl1-mesa-dev libglew-dev libfmt-dev
+sudo apt-get install cmake libpython-dev libsuitesparse-dev libgflags-dev libgoogle-glog-dev libgl1-mesa-dev libglew-dev libfmt-dev
 ```
 
 **Arch Linux:**
