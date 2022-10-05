@@ -3,6 +3,8 @@ A simple python binding is provided by wrapping some public interfaces of the es
 
 An example of using the Python binding is available in `scripts/pyxivo.py`, which demonstrates estimator creation, data loading, and visualization in python.
 
+After building, the built pyxivo libraries will be in xivo/lib. In order to let python use this library, you will need to add xibo/lib to your PYTHONPATH environment variable. In order to let PyCharm to include this environment variable as well, please refer to this [guide](https://stackoverflow.com/questions/28326362/pycharm-and-pythonpath).
+
 To run the demo, execute:
 
 ```
