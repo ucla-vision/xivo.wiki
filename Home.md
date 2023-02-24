@@ -42,14 +42,14 @@ A feature will "die" if the feature tracker loses track (presumably because it g
 ## Description of Components
 
 ### Filtering
-Please see [our equations document](https://github.com/ucla-vision/xivo/blob/devel/doc/doc.tex) for a detailed description.
+Please see [our equations document](https://github.com/ucla-vision/xivo/blob/devel/doc/doc.pdf) for a detailed description.
 
 ### Feature Detection and Tracking
 Upon receiving the first image, XIVO's feature detector detects at least `tracker_cfg.num_features_min` and up to `tracker_cfg.num_features_max` features. In subsequent frames, the Tracker uses [Lucas-Kanade Optical Flow](https://nanonets.com/blog/optical-flow/) to search for features already existing in the last frame. Features that go out of view are marked as `TrackStatus::DROPPED`. New features are then detected to replace any dropped features.
 
 
 ### Depth Estimation for Feature Initialization
-Please see [our equations document](https://github.com/ucla-vision/xivo/blob/devel/doc/doc.tex) for a detailed description.
+Please see [our equations document](https://github.com/ucla-vision/xivo/blob/devel/doc/doc.pdf) for a detailed description.
 
 ### Outlier Rejection
 XIVO uses [Mahalanobis Gating](https://en.wikipedia.org/wiki/Mahalanobis_distance) and [One-Pt RANSAC](https://www.doc.ic.ac.uk/~ajd/Publications/civera_etal_jfr2010.pdf) to reject outlier tracks produced by image processing. Both components are optional. If using both, One-Pt RANSAC is performed after Mahalanobis Gating.
@@ -62,7 +62,7 @@ In Mahalanobis Gating, features with a Mahalanobis Distance greater than `MH_thr
 - When features are dropped from the main filter, their references are moved to a persistent map object and descriptors added to a [DBoW2](https://github.com/dorian3d/DBoW2) bag of words database.
 - At each timestep, we attempt to match the latest descriptor extracted for each instate feature with any descriptor in the persistent map. Two descriptors ``match" if their Hamming distance is below a specified threshold.
 - PnP RANSAC is then used to reject incorrect feature matches.
-- Finally, an additional out-of-state measurement update is applied in the EKF for the matched features. Please see our equations document for more details.
+- Finally, an additional out-of-state measurement update is applied in the EKF for the matched features. Please see [our equations document](https://github.com/ucla-vision/xivo/blob/devel/doc/doc.pdf) for more details.
 
 
 # Implementation
